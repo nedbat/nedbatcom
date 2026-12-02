@@ -80,6 +80,15 @@ upgrade:		#- update the pip requirements files to use the latest releases satisf
 	$(PIPCOMPILE) -o requirements/dev.txt requirements/dev.in
 	$(PIPCOMPILE) -o requirements/server.txt requirements/server.in
 
+diff_upgrade:		#- Summarize the last `make upgrade`.
+	@# The sort flags sort by the package name first, then by the -/+, and
+	@# sort by version numbers, so we get a summary with lines like this:
+	@#	-bashlex==0.16
+	@#	+bashlex==0.17
+	@#	-build==0.9.0
+	@#	+build==0.10.0
+	@git diff -U0 $(since) | grep -v '^@' | grep == | sort -k1.2,1.99 -k1.1,1.1r -u -V
+
 backupcomments:		#- get a backup of the live comments on nedbatchelder.com
 	django-admin dumpdata --settings=djstell.settings_nedcom_db -o data/reactor_$$(date +%Y%m%d).json --database=reactor reactor.Comment
 
