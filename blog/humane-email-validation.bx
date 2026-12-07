@@ -27,7 +27,7 @@ that will never come, then go back to enter their email address again is a pain.
 <p>This is the regex I used:</p>
 
 <code>
-/^[^@ ]+@[^@ ]+\.[^@ ]+$/
+^[^@ ]+@[^@ ]+\.[^@ ]+$
 </code>
 
 <p>In other words, an email address has to have stuff, at-sign, stuff, dot, stuff.
