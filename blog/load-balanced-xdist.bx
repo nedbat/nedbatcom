@@ -4,10 +4,6 @@
 <title>Load-balanced xdist</title>
 <category>testing</category>
 <category>mycode</category>
-<!--
-<description></description>
-<img src="pix/cards/xxx.png" alt=""/>
--->
 <body>
 
 <p>I wrote a pytest plugin to evenly balance tests across xdist workers.</p>
