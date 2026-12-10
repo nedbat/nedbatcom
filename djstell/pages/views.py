@@ -227,9 +227,10 @@ def classics(request, slug):
     ents = list(Entry.objects.filter(classic=slug).order_by("-when").prefetch_related("tags"))
     c = {}
     add_entries(c, ents)
-    desc = CLASSICS[slug].head.lower()
-    c["title"] = f"Blog: {desc} classics"
-    c["description"] = f"Classic '{desc}' blog posts"
+    classic = CLASSICS[slug]
+    c["title"] = f"Blog classics: {classic.head.lower()}"
+    c["description"] = f"Classic '{classic.head}' blog posts: {classic.description}"
+    c["classic"] = classic
     c["bodyclass"] = "blog classics"
     return render(request, "classics.html", c)
 

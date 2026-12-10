@@ -1,6 +1,11 @@
 {% extends "blogbase.html" %}
 {% load tags %}
 
+{% block meta %}
+{{ block.super }}
+<meta name='ROBOTS' content='NOINDEX'>
+{% endblock %}
+
 {% block body %}
     <p class='first'>
         These are blog posts people have found especially interesting or helpful
