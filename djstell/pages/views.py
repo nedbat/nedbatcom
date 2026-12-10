@@ -101,6 +101,7 @@ def blogmain(request):
     c['features'] = features
     c['entries_listed'] = ents[6:]
     c['title'] = 'Blog'
+    c['description'] = "Ned Batchelder's most recent blog posts"
     c['hide_page_header'] = True
     c['bodyclass'] = 'blog main'
     return render(request, 'blogmain.html', c)
@@ -112,6 +113,7 @@ def archiveyear(request, year):
     c['type'] = 'year'
     c['year'] = year
     c['title'] = 'Blog: %s' % year
+    c['description'] = f"Ned Batchelder's blog posts from the year {year}"
     c['bodyclass'] = 'blog archive year'
     first_entry = Entry.objects.order_by
     if Entry.objects.filter(when__year=int(year)-1)[:1].count() > 0:
@@ -128,6 +130,7 @@ def archivedate(request, month, day):
     c['type'] = 'date'
     c['date'] = date
     c['title'] = date.strftime('Blog: %B %-d')
+    c['description'] = f"Ned Batchelder's blog posts from {date:%B %-d} of any year"
     c['bodyclass'] = 'blog archive date'
     c['prev_date'] = date - datetime.timedelta(days=1)
     c['next_date'] = date + datetime.timedelta(days=1)
@@ -139,6 +142,7 @@ def archiveall(request):
     add_entries(c, ents)
     c['type'] = 'complete'
     c['title'] = 'Blog: Complete'
+    c['description'] = "All of Ned Batchelder's blog posts since 2002"
     c['bodyclass'] = 'blog archive all'
     return render(request, 'blogarchive.html', c)
 
@@ -152,6 +156,7 @@ def tags(request):
     c['max_date'] = Entry.objects.all().order_by('-when')[0].when
     c['untagged'] = untagged_entries()
     c['title'] = 'Blog: tags'
+    c['description'] = "A directory of all of the tags categorizing the blog posts"
     c['bodyclass'] = 'blog tags'
     return render(request, 'alltags.html', c)
 
@@ -162,6 +167,7 @@ def tag(request, slug):
     add_entries(c, ents)
     c['tag'] = tag
     c['title'] = 'Blog: #%s' % tag.hashtag
+    c['description'] = f"All of the blog posts with the {tag.hashtag} tag"
     c['bodyclass'] = 'blog tag'
     return render(request, 'tags.html', c)
 
@@ -170,6 +176,7 @@ def untagged(request):
     c = {}
     add_entries(c, ents)
     c['title'] = 'Blog: untagged'
+    c['description'] = "All of the untagged blog posts"
     c['bodyclass'] = 'blog tag'
     return render(request, 'tags.html', c)
 
@@ -211,6 +218,7 @@ CLASSICS = {
 def classics_home(request):
     c = {}
     c['title'] = 'Blog: classics'
+    c['description'] = "A selection of classic blog posts"
     c['bodyclass'] = 'blog classics'
     c['classics'] = CLASSICS
     return render(request, 'allclassics.html', c)
@@ -219,7 +227,9 @@ def classics(request, slug):
     ents = list(Entry.objects.filter(classic=slug).order_by("-when").prefetch_related("tags"))
     c = {}
     add_entries(c, ents)
-    c["title"] = f"Blog: {CLASSICS[slug].head.lower()} classics"
+    desc = CLASSICS[slug].head.lower()
+    c["title"] = f"Blog: {desc} classics"
+    c["description"] = f"Classic '{desc}' blog posts"
     c["bodyclass"] = "blog classics"
     return render(request, "classics.html", c)
 
