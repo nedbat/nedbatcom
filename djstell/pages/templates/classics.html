@@ -11,20 +11,20 @@
         {% for entry in entries %}
             <div class='blog-blurb'>
                 <h2><a class='s' href='{{entry.permaurl}}'>{{entry.title}}</a></h2>
-                <p class='date'> {{entry.when|date:"F"}}{% ch " " %}{{entry.when|date:"Y"}}</p>
-                <p class='first'>{{entry.ogdescription|safe}}<span class='readmore'>{% ch ">> " %}<a href='{{entry.permaurl}}'>read..</a></span>
+                {# The trailing space here is to let the tags break to the next line if needed. #}
+                <p class='date'>{{entry.when|date:"F"}}{% ch " " %}{{entry.when|date:"Y"}} </p>
                 {% if entry.tags.all %}
                     {# The anonymous spans here are to force spacelessness so that we can control the nbsp stuff... #}
                     {# reallyspaceless doesn't mean what I thought, and maybe that should be fixed some day! #}
-                    <span class='also'>{% ch ' _' %}<span>
+                    <p class='tags'><span>
                         {% for tag in entry.tags.all %}
                             <span>{% ifnotfirst %}{% ch '_' %}{% endifnotfirst %}
                                 <a href='{{tag.permaurl}}'>#{{tag.hashtag}}</a>
                             </span>
                         {% endfor %}
-                    </span></span>
+                    </span></p>
                 {% endif %}
-                </p>
+                <p>{{entry.ogdescription|safe}}<span class='readmore'>{% ch ">> " %}<a href='{{entry.permaurl}}'>more..</a></span></p>
             </div>
         {% endfor %}
     </section>

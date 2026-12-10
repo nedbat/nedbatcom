@@ -850,13 +850,25 @@ a.s {
 }
 
 #content .blog-blurb {
+    margin-bottom: 1em;
+
     h2 {
         font-size: 100%;
         display: inline;
         margin: 1em 1em 0 0;
     }
+    p {
+        margin: 0;
+    }
     p.date {
         display: inline;
+        padding-right: 1em;
+        color: var(--info-text-color);
+    }
+    p.tags {
+        display: inline;
+        font-style: italic;
+        white-space: nowrap;
         color: var(--info-text-color);
     }
     a {
