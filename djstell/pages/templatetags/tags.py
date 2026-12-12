@@ -17,7 +17,11 @@ register = Library()
 
 @register.inclusion_tag('entry.html')
 def blog_entry(entry, mode):
-    return {'entry':entry, 'mode':mode, 'settings': settings}
+    return {'entry':entry, 'mode':mode}
+
+@register.inclusion_tag('blurb.html')
+def blog_blurb(entry, mode):
+    return {'entry':entry, 'mode':mode}
 
 @register.inclusion_tag('sidebar.html')
 def sidebar(which):

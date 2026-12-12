@@ -8,23 +8,34 @@
 {% endblock %}
 
 {% block body %}
+    <p class="first">My most recent blog posts:</p>
+
     {# Real entries #}
     {% for entry in entries_shown %}
-        {% blog_entry entry 'brief' %}
+        {% blog_blurb entry "recent" %}
     {% endfor %}
 
     {# Summary of older entries #}
-    <p><i>Older:</i></p>
-    {% for entry in entries_listed %}
-        <div class='archive'>
-            <p class='date'>{{entry.when|date:"M j"}}: </p>
+    <h2>Older:</h2>
 
+    <div class="archive">
+        {% for entry in entries_listed %}
+            <p class='date'>{{entry.when|date:"M j"}}: </p>
             <p>
-                <a href='{{entry.permaurl}}' class='s'>
-                    {{entry.title}}
-                </a>
+                <a href='{{entry.permaurl}}'>{{entry.title}}</a>
+                {% if entry.tags.all %}
+                    {# The anonymous spans here are to force spacelessness so that we can control the nbsp stuff... #}
+                    {# reallyspaceless doesn't mean what I thought, and maybe that should be fixed some day! #}
+                    <span class='also'>{% ch ' _' %}<span>
+                        {% for tag in entry.tags.all %}
+                            <span>{% ifnotfirst %}{% ch '_' %}{% endifnotfirst %}
+                                <a href='{{tag.permaurl}}'>#{{tag.hashtag}}</a>
+                            </span>
+                        {% endfor %}
+                    </span></span>
+                {% endif %}
             </p>
-        </div>
-    {% endfor %}
+        {% endfor %}
+    </div>
 
 {% endblock %}

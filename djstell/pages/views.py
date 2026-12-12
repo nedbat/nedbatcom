@@ -89,20 +89,19 @@ def entry_by_date(request, whenid):
     return redirect(ent.permaurl())
 
 def blogmain(request):
-    """ The main blog page. A dozen recent entries.
+    """ The main blog page. A bunch of recent entries.
     """
-    ents = list(Entry.objects.all().order_by('-when').prefetch_related('tags', 'via_set__link')[:12])
+    ents = list(Entry.objects.all().order_by('-when').prefetch_related('tags', 'via_set__link')[:24])
     c = {}
     add_entries(c, ents)
-    c['entries_shown'] = shown = ents[:6]
+    c['entries_shown'] = shown = ents[:12]
     features = set()
     for ent in shown:
         features.update(ent.features.split(';'))
     c['features'] = features
-    c['entries_listed'] = ents[6:]
+    c['entries_listed'] = ents[12:]
     c['title'] = 'Blog'
     c['description'] = "Ned Batchelder's most recent blog posts"
-    c['hide_page_header'] = True
     c['bodyclass'] = 'blog main'
     return render(request, 'blogmain.html', c)
 

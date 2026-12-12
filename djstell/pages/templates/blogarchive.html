@@ -45,17 +45,13 @@
         {% for entry in entries %}
 
             {% if type == 'date' %}
-                {% ifchanged %}
                 <p class='date'><a href='/blog/{{ entry.when|date:"Y" }}'>{{ entry.when|date:"Y" }}</a>: </p>
-                {% endifchanged %}
             {% else %}
                 {% ifchanged %}
                 <h2 id='month{{ entry.when|date:"Y" }}{{ entry.when|date:"m" }}'>{{ entry.when|date:"F Y" }}</h2>
                 {% endifchanged %}
 
-                {% ifchanged %}
                 <p class='date'><a href='/blog/date/{{ entry.when|date:"md" }}'>{{ entry.when|date:"D j" }}</a>: </p>
-                {% endifchanged %}
             {% endif %}
 
             <p>
