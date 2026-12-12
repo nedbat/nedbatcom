@@ -24,7 +24,7 @@
     remove control rather than provide it, so I prefer straight-up HTML.</p>
 
 <p>There are a number of HTML-based presentation tools, like
-    <a href="http://impress.github.io/impress.js">impress.js</a> and 
+    <a href="http://impress.github.io/impress.js">impress.js</a> and
     <a href="http://lab.hakim.se/reveal-js">reveal.js</a>.  For reasons lost
     in the mists of time, I long ago chose one that no one else seems to use:
     <a href="https://github.com/Seldaek/slippy">Slippy</a>.   Maybe someday I
@@ -81,7 +81,7 @@
 
 <p>For publication on my site, I have a Python program that parses the HTML and
     extracts the text divs into a .px file for insertion into my typically
-    idiosyncratic <a href="site/colophon.html">site publication toolchain</a>.</p>
+    idiosyncratic <a href="site/colophon">site publication toolchain</a>.</p>
 
 <p>Producing that .px file also involves producing PNGs from the slides.
     Slippy comes with a <a href="http://phantomjs.org/">phantomjs</a> program
