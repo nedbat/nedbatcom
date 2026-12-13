@@ -218,7 +218,7 @@
 
         <xsl:when test='@isbn'>
             <xsl:attribute name='href'>
-                <xsl:text>http://www.amazon.com/exec/obidos/redirect?tag=nedbatchelder-20&amp;path=tg/detail/-/</xsl:text>
+                <xsl:text>https://isbnsearch.org/isbn/</xsl:text>
                 <xsl:value-of select='@isbn'/>
             </xsl:attribute>
             <xsl:attribute name='rel'>external</xsl:attribute>
