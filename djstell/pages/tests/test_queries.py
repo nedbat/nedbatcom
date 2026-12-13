@@ -25,6 +25,11 @@ def warm_caches(db):
     "/blog/tags",
 ])
 def test_entry_lists_prefetch_tags(client, warm_caches, django_assert_max_num_queries, url):
+    # The home page is three queries, unless one of the displayed blog posts
+    # has no description, in which case the post is rendered, and if it has
+    # <a pref=""> links, those links will be searched.
+    # Today there's a blog post like that with two pref= links, so we end up
+    # with five queries.
     with django_assert_max_num_queries(5):
         resp = client.get(url)
     assert resp.status_code == 200
