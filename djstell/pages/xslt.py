@@ -28,31 +28,24 @@ ns['lexcode'] = wrapit(lexcode)
 ns['imgwidth'] = wrapit(imgwidth)
 ns['imgheight'] = wrapit(imgheight)
 
-#ns['endswith'] = wrapit(endswith)
-#ns['urlquote'] = wrapit(urlquote)
-#ns['phpquote'] = wrapit(phpquote)
-#ns['w3cdtf'] = wrapit(w3cdtf)
-#ns['slugfromtext'] = wrapit(slugfromtext)
-#ns['smartypants'] = wrapit(smartypants.smartypants)
-
 def thing_from_path(path):
     from djstell.pages.models import Article, Entry
     try:
-        thing = Article.objects.get(path=path[0])
-    except Article.DoesNotExist:
-        try:
+        if path[0].endswith(".px"):
+            thing = Article.objects.get(path=path[0])
+        else:
             thing = Entry.all_entries.get(path=path[0])
-        except Entry.DoesNotExist:
-            # $set_env.py: STELL_MISSING_OK - Don't complain if a pref is missing.
-            if os.environ.get("STELL_MISSING_OK", ""):
-                class Fake(object):
-                    def __init__(self):
-                        self.title = "MISSING PAGE"
-                    def permaurl(self):
-                        return "/text/missing.html"
-                return Fake()
-            else:
-                raise Exception(f"Couldn't find thing_from_path({path=})")
+    except (Article.DoesNotExist, Entry.DoesNotExist):
+        # $set_env.py: STELL_MISSING_OK - Don't complain if a pref is missing.
+        if os.environ.get("STELL_MISSING_OK", ""):
+            class Fake(object):
+                def __init__(self):
+                    self.title = "MISSING PAGE"
+                def permaurl(self):
+                    return "/text/missing.html"
+            return Fake()
+        else:
+            raise Exception(f"Couldn't find thing_from_path({path=})")
     return thing
 
 def pathtitle(path):
