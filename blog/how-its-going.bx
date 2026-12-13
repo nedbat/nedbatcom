@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<blog>
+<entry when='20261213T124302' draft='y'>
+<title>How it's going</title>
+<category></category>
+<!--
+<description></description>
+<img src="pix/cards/xxx.png" alt=""/>
+-->
+<body>
+
+<p>It's a difficult time to be an open source maintainer, for a few different
+reasons:
+</p>
+
+<ul>
+
+<li>AI is fire-hosing all of us with <a urlid="philobug">philosophical bug
+reports</a>: "problems" esoteric enough that probably no one actually cares
+about them or can even encounter them. These require focus and attention, or we
+risk losing real issues in the sea of noise.</li>
+
+<li>Meanwhile, AI is also finding real vulnerabilities in other packages, which
+require us to scramble to keep up with patches and remediations.</li>
+
+<li>On the funding side, <a urlid="tidelift">Tidelift is shutting down</a>.
+This provided me with a nice amount of money each month. It wasn't
+life-changing, and I didn't depend on it to support myself, I have a salaried
+job. But it was one example of money flowing toward open source people, and now
+it is ending.</li>
+
+<li>GitHub Sponsors is still around, but according to
+<a href="https://github-sponsorships.com/">some estimates</a>, at most 10
+people are able to live somewhere in the world on their sponsorships. The
+numbers on that site are dubious for a few reasons, but they'd have to be off by
+a factor of 100 for GitHub Sponsors to be considered a solid success.</li>
+
+</ul>
+
+<p>In coverage.py, I tried to make use of the AI firehose. In November, I made
+six releases with 34 changes closing 24 issues. October had only one release,
+but it had 16 changes closing 8 issues. A good harvest for a five-week period.
+But it was tiring and focused on issues that were useful to fix, leaving behind
+a pile pull requests that are harder to justify.</p>
+
+<p>I also signed up for Anthropic's service to analyze projects for security
+problems. There were one or two reported problems that I might consider viable
+security issues, but the total so far from them is 30 "security" bugs and 49
+"ordinary" ones. (Full disclosure: I didn't read them all, I asked Claude to
+read them for me!)</p>
+
+<p>Perhaps since it's a testing tool usually running in CI, coverage.py just
+doesn't lend itself to classic software vulnerabilities. But informally I'm
+hearing similar feelings from other developers. It isn't just eager individuals
+over-reporting under-interesting issues. Even services that should be more
+professional and helpful are providing quantity rather than quality.</p>
+
+<p>I'm not giving up on making software. Even if things change radically and I
+no longer maintain serious projects like coverage.py, I'll still tinker with
+software. I did some of Advent of Code, and I spent time this weekend puttering
+around in the software for this blog. These were satisfying even though (or
+perhaps because!) they weren't important.</p>
+
+<p>Even with the flood of PRs, when I have time to find one that seems like a
+useful fix, it feels good to spend the time to understand it, tweak it, and
+merge it. I like making software, especially for other people to use.</p>
+
+
+<url id="philobug" href="https://chaos.social/@icing/117744105694793424" />
+<url id="tidelift" href="https://www.reddit.com/r/foss/comments/1y9kwqw/tidelift_is_ending_its_lifter_programme_on_31/" />
+
+
+</body>
+</entry>
+</blog>
