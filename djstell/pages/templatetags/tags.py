@@ -1,6 +1,7 @@
 import datetime
 import functools
 import hashlib
+import json
 import os.path
 import re
 
@@ -131,6 +132,17 @@ def ch(value):
 def twodigit(value):
     """Show just the last two digits of a number (ex: a year)"""
     return str(value)[-2:]
+
+@register.simple_tag
+def jsonld(objs):
+    """Take a list of jsonld objects and create a string of combined JSON-LD."""
+    return mark_safe(json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@graph": [objs],
+        },
+        separators=(',', ':'),
+    ))
 
 STATIC_PATH = [settings.STATIC_ROOT, "."]
 

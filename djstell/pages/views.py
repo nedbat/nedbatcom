@@ -1,5 +1,6 @@
 # Make a site!
 
+import copy
 import dataclasses
 import datetime
 import logging
@@ -63,9 +64,23 @@ def entry(request, year, month, slug):
     """
     ent = get_object_or_404(Entry.all_entries.prefetch_related('tags', 'via_set__link'), when__year=int(year), when__month=int(month), slug=slug)
     c = {}
+
+    url = abs_url(ent.permaurl())
+
+    blogld = copy.copy(JSONLD["BlogPosting"])
+    blogld["@id"] = f"{url}#blogposting"
+    blogld["datePublished"] = ent.when.isoformat()
+    blogld["headline"] = ent.title
+    blogld["url"] = url
+
+    c["jsonld_objs"] = [
+        blogld,
+        JSONLD["Person"],
+    ]
+
     c['entry'] = ent
     c['title'] = ent.title
-    c['url'] = abs_url(ent.permaurl())
+    c['url'] = url
     c['features'] = ent.features.split(';')
     c['bodyclass'] = 'blog oneentry'
     c['min_date'] = c['max_date'] = ent.when
@@ -93,6 +108,12 @@ def blogmain(request):
     """
     ents = list(Entry.objects.all().order_by('-when').prefetch_related('tags', 'via_set__link')[:24])
     c = {}
+
+    c["jsonld_objs"] = [
+        JSONLD["Blog"],
+        JSONLD["Person"],
+    ]
+
     add_entries(c, ents)
     c['entries_shown'] = shown = ents[:12]
     features = set()
@@ -301,6 +322,11 @@ def index(request):
     c["description"] = "Ned Batchelder's personal web site, blog, writings, software, math, parenting, autism"
     c["url"] = "https://nedbatchelder.com"
 
+    c["jsonld_objs"] = [
+        JSONLD["WebSite"],
+        JSONLD["Person"],
+    ]
+
     c['recent_entries'] = list(Entry.objects.all().order_by('-when')[:num_entries])
     now = datetime.datetime.now()
     for recent in c['recent_entries']:
@@ -396,3 +422,49 @@ def not_found(request, *args, **kwargs):
     resp = article(request, path="err404")
     resp.status_code = 404
     return resp
+
+
+NED_ID = "https://nedbatchelder.com/#person"
+SITE_ID = "https://nedbatchelder.com/#website"
+BLOG_ID = "https://nedbatchelder.com/blog#blog"
+
+JSONLD = {o["@type"]: o for o in [
+    {
+        "@type": "Person",
+        "@id": NED_ID,
+        "name": "Ned Batchelder",
+        "sameAs": [
+            "https://github.com/nedbat",
+            "https://gitlab.com/nedbat",
+            "https://hachyderm.io/@nedbat",
+            "https://news.ycombinator.com/user?id=nedbat",
+            "https://lobste.rs/~nedbat",
+            "https://linkedin.com/in/nedbat",
+            "https://orcid.org/0009-0006-2659-884X",
+        ],
+    },
+    {
+        "@type": "WebSite",
+        "@id": SITE_ID,
+        "name": "Ned Batchelder",
+        "url": "https://nedbatchelder.com"
+    },
+    {
+        "@type": "Blog",
+        "@id": BLOG_ID,
+        "name": "Ned Batchelder's Blog",
+        "publisher": {
+            "@id": NED_ID,
+        },
+        "url": "https://nedbatchelder.com/blog"
+    },
+    {
+        "@type": "BlogPosting",
+        "author": {
+            "@id": NED_ID,
+        },
+        "isPartOf": {
+            "@id": BLOG_ID,
+        },
+    },
+]}

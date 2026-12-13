@@ -23,4 +23,7 @@
     <meta name="author" content="Ned Batchelder">
     <meta name="fediverse:creator" content="@nedbat@hachyderm.io">
     <link rel="webmention" href="https://webmention.io/nedbatchelder.com/webmention">
+    {% if jsonld_objs %}
+        <script type="application/ld+json">{% jsonld jsonld_objs %}</script>
+    {% endif %}
 {% endspaceless %}
