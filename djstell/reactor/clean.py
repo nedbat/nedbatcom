@@ -20,7 +20,7 @@ ALLOWED_HTML_TAGS = {
 
 def convert_body(body):
     """
-    Convert the body of a submitted comment into clean HTML.
+    Convert the markdown body of a submitted comment into clean HTML.
     """
     body = body.strip()
     if not body:

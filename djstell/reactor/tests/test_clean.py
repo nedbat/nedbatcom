@@ -4,7 +4,7 @@ from ..clean import convert_body
 
 
 @pytest.mark.parametrize(
-    "html, cleaned",
+    "markdown, cleaned",
     [
         (
             "<p>Hello</p>",
@@ -28,7 +28,7 @@ from ..clean import convert_body
         ),
         (
             "go: <a class='x' href='http://ibm.com'>ibm</a>",
-            '<p>go: <a href="&#8217;http://ibm.com&#8217;" rel="nofollow">ibm</a></p>',
+            '<p>go: <a href="http://ibm.com" rel="nofollow">ibm</a></p>',
         ),
         (
             "<pre>ibm.com</pre>",
@@ -64,7 +64,7 @@ from ..clean import convert_body
         ),
         (
             "code:\n\n```python\nLine 1\nLine 2\n```\nMore commentary",
-            "<p>code:</p>\n\n\n\n<pre><code>Line&#xA0;1\nLine&#xA0;2\n</code></pre>\n\n\n<p>More commentary</p>",
+            "<p>code:</p>\n\n\n\n<pre><code>Line 1\nLine 2\n</code></pre>\n\n\n<p>More commentary</p>",
         ),
         (
             "They said:\n> Hello",
@@ -72,5 +72,5 @@ from ..clean import convert_body
         ),
     ],
 )
-def test_convert_body(html, cleaned):
-    assert convert_body(html) == cleaned
+def test_convert_body(markdown, cleaned):
+    assert convert_body(markdown) == cleaned
