@@ -66,7 +66,7 @@ ENTRIES = [
     ),
     SimpleNamespace(
         url="/text/names1",
-        id="text/names1",
+        id="text/names1.html",
         title="Python Names and Values",
     ),
 ]
@@ -362,14 +362,6 @@ class TestSaving:
         assert "email: tom@edison.org" in email.body
         assert "Thank you" in email.body
         assert "REMOTE_ADDR:" in email.body
-
-        # email = mail.outbox[1]
-        # assert email.subject == f'[nedlive.net] A comment on "{entry.title}" from Thomas Edison'
-        # assert email.recipients() == ["nik@tesla.com"]
-        # assert email.from_email == "reactor@nedbatchelder.com"
-        # assert "email:" not in email.body
-        # assert "Thank you" in email.body
-        # assert "REMOTE_ADDR:" not in email.body
 
     @pytest.mark.freeze_time
     def test_bleaching(self, client, freezer, monkeypatch):
