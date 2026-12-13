@@ -163,6 +163,9 @@ h2, h3 {
         color: var(--info-text-color);
         text-transform: lowercase;
     }
+    a {
+        white-space: nowrap;
+    }
 }
 
 .oneline {
