@@ -297,6 +297,10 @@ def index(request):
     bad_tags = {"me", "site", "mycode"}
 
     c = {}
+    c["title"] = "Ned Batchelder"
+    c["description"] = "Ned Batchelder's personal web site, blog, writings, software, math, parenting, autism"
+    c["url"] = "https://nedbatchelder.com"
+
     c['recent_entries'] = list(Entry.objects.all().order_by('-when')[:num_entries])
     now = datetime.datetime.now()
     for recent in c['recent_entries']:

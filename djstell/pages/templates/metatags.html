@@ -2,9 +2,25 @@
 {% load tags %}
 {% spaceless %}
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+    {% if title %}
+        <meta property="og:title" content="{{title}}">
+    {% endif %}
+    {% if description %}
+        <meta name='description' content='{{description}}'>
+        <meta property='og:description' content='{{description}}'>
+    {% endif %}
+    {% if url %}
+        <meta property="og:url" content="{{url}}">
+    {% endif %}
+    {% if settings.NOINDEX %}
+        <meta name="robots" content="noindex">
+    {% endif %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="supported-color-schemes" content="light dark">
     <meta name="color-scheme" content="light dark">
     <meta property="og:site_name" content="Ned Batchelder">
     <meta name="twitter:widgets:theme" content="default">
+    <meta name="author" content="Ned Batchelder">
+    <meta name="fediverse:creator" content="@nedbat@hachyderm.io">
+    <link rel="webmention" href="https://webmention.io/nedbatchelder.com/webmention">
 {% endspaceless %}

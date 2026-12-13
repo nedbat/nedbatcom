@@ -48,11 +48,11 @@ def navbar():
     """
     return {}
 
-@register.inclusion_tag('metatags.html')
-def metatags():
+@register.inclusion_tag("metatags.html", takes_context=True)
+def metatags(context):
     """ Make the meta tags.
     """
-    return {}
+    return context
 
 
 @functools.cache

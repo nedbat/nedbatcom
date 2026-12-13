@@ -5,14 +5,8 @@
 <html lang="en">
 <head>
 {% metatags %}
-<meta name="description" content="Ned Batchelder's personal web site, blog, writings, software, math, parenting, autism">
-<meta property="og:description" content="Ned Batchelder's personal web site, blog, writings, software, math, parenting, autism">
-<meta name="author" content="Ned Batchelder">
 <meta name="keywords" content="Ned Batchelder, nedbat, Python, software, blog, parenting, autism, math">
-<meta name="fediverse:creator" content="@nedbat@hachyderm.io">
-{% if settings.NOINDEX %}<meta name="robots" content="noindex">{% endif %}
 <title>Ned Batchelder</title>
-<meta property="og:title" content="Ned Batchelder">
 <link rel="human-json" href="/human.json">
 
 {# RSS link #}
@@ -23,8 +17,6 @@
 <link rel="openid.delegate" href="https://nedbat.wordpress.com/">
 <link rel="openid2.local_id" href="https://nedbat.wordpress.com">
 <link rel="openid2.provider" href="https://nedbat.wordpress.com/?openidserver=1">
-
-<link rel="webmention" href="https://webmention.io/nedbatchelder.com/webmention">
 
 {# Styling #}
 {% static_link "mainstyle.css" %}
