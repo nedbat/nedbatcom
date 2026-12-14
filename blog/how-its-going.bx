@@ -1,12 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <blog>
-<entry when='20261213T124302' draft='y'>
-<title>How it's going</title>
-<category></category>
-<!--
-<description></description>
-<img src="pix/cards/xxx.png" alt=""/>
--->
+<entry when='20261214T073102'>
+<title>How coverage.py is going</title>
+<category>coverage</category>
+<category>opensource</category>
+
+<description>AI is making open source more difficult, and there's still no real
+support from everyone depending on us.</description>
+
 <body>
 
 <p>It's a difficult time to be an open source maintainer, for a few different
@@ -15,39 +16,40 @@ reasons:
 
 <ul>
 
-<li>AI is fire-hosing all of us with <a urlid="philobug">philosophical bug
-reports</a>: "problems" esoteric enough that probably no one actually cares
-about them or can even encounter them. These require focus and attention, or we
-risk losing real issues in the sea of noise.</li>
+<li>AI is fire-hosing all of us with <a urlid="philobug">philosophical</a>
+issues and pull requests: "problems" esoteric enough that probably no one
+actually cares about them or can even encounter them. These require focus and
+attention, or we risk losing real issues in the sea of noise.</li>
 
 <li>Meanwhile, AI is also finding real vulnerabilities in other packages, which
 require us to scramble to keep up with patches and remediations.</li>
 
 <li>On the funding side, <a urlid="tidelift">Tidelift is shutting down</a>.
-This provided me with a nice amount of money each month. It wasn't
-life-changing, and I didn't depend on it to support myself, I have a salaried
-job. But it was one example of money flowing toward open source people, and now
-it is ending.</li>
+(I'd link to an official announcement, but Sonar has said nothing publicly
+about it.) This provided me with a nice amount of money each month. It wasn't
+life-changing, and I didn't depend on it to support myself since I have a
+salaried job. But it was one bright spot of money flowing toward open source
+people, and now it is ending.</li>
 
 <li>GitHub Sponsors is still around, but according to
 <a href="https://github-sponsorships.com/">some estimates</a>, at most 10
-people are able to live somewhere in the world on their sponsorships. The
-numbers on that site are dubious for a few reasons, but they'd have to be off by
-a factor of 100 for GitHub Sponsors to be considered a solid success.</li>
+people can live on sponsorships alone. The numbers on that site are dubious for
+a few reasons, but they'd have to be off by a factor of 100 for GitHub Sponsors
+to be considered a solid success.</li>
 
 </ul>
 
-<p>In coverage.py, I tried to make use of the AI firehose. In November, I made
-six releases with 34 changes closing 24 issues. October had only one release,
-but it had 16 changes closing 8 issues. A good harvest for a five-week period.
-But it was tiring and focused on issues that were useful to fix, leaving behind
-a pile pull requests that are harder to justify.</p>
+<p>I tried to make use of the AI fire hose of pull requests. From late October
+through November, I made seven releases with 40 changes closing 32 issues.  A
+good harvest for a five-week period. It was tiring, but I was able to focus on
+issues that were useful to fix. That left behind a pile of pull requests that
+are harder to justify.</p>
 
-<p>I also signed up for Anthropic's service to analyze projects for security
-problems. There were one or two reported problems that I might consider viable
-security issues, but the total so far from them is 30 "security" bugs and 49
-"ordinary" ones. (Full disclosure: I didn't read them all, I asked Claude to
-read them for me!)</p>
+<p>I also signed up for Anthropic's private service to analyze projects for
+security problems. There were one or two reported problems that I might consider
+viable security issues, but the total so far from Anthropic is 30 "security"
+bugs and 49 "ordinary" ones. (Full disclosure: I didn't read them all; I asked
+Claude to read them for me! So far I have agreed with its assessments.)</p>
 
 <p>Perhaps since it's a testing tool usually running in CI, coverage.py just
 doesn't lend itself to classic software vulnerabilities. But informally I'm
@@ -55,20 +57,29 @@ hearing similar feelings from other developers. It isn't just eager individuals
 over-reporting under-interesting issues. Even services that should be more
 professional and helpful are providing quantity rather than quality.</p>
 
-<p>I'm not giving up on making software. Even if things change radically and I
-no longer maintain serious projects like coverage.py, I'll still tinker with
-software. I did some of Advent of Code, and I spent time this weekend puttering
-around in the software for this blog. These were satisfying even though (or
-perhaps because!) they weren't important.</p>
+<p>There's still an extreme and frankly obscene asymmetry between the value open
+source maintainers provide and the support from giant wealthy corporations
+that depend on their projects. Tidelift shutting down only worsens the problem.
+I don't see anything on the horizon that will improve it.</p>
+
+<p>Others in the open source world are giving up or thinking about it. I'm not.
+Even if things change radically and I no longer maintain serious projects like
+coverage.py, I'll still tinker with software. I did some of Advent of Code, and
+I spent time this weekend puttering around in the software for this blog. These
+were satisfying even though (or perhaps because!) they weren't important.</p>
 
 <p>Even with the flood of PRs, when I have time to find one that seems like a
 useful fix, it feels good to spend the time to understand it, tweak it, and
 merge it. I like making software, especially for other people to use.</p>
 
+<p>To be honest, even writing about this feels tiresome. AI has flooded not just
+our code repos, but all of our discussion spaces as well. I'm not saying
+anything new or unique in this post. I'm just venting and letting you know where
+I personally stand.</p>
+
 
 <url id="philobug" href="https://chaos.social/@icing/117744105694793424" />
-<url id="tidelift" href="https://www.reddit.com/r/foss/comments/1y9kwqw/tidelift_is_ending_its_lifter_programme_on_31/" />
-
+<url id="tidelift" href="https://github.com/activerecord-hackery/ransack/issues/1816" />
 
 </body>
 </entry>
