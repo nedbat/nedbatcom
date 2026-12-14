@@ -45,11 +45,12 @@ good harvest for a five-week period. It was tiring, but I was able to focus on
 issues that were useful to fix. That left behind a pile of pull requests that
 are harder to justify.</p>
 
-<p>I also signed up for Anthropic's private service to analyze projects for
-security problems. There were one or two reported problems that I might consider
-viable security issues, but the total so far from Anthropic is 30 "security"
-bugs and 49 "ordinary" ones. (Full disclosure: I didn't read them all; I asked
-Claude to read them for me! So far I have agreed with its assessments.)</p>
+<p>I also signed up for <a urlid="ossscan">Anthropic's service</a> to analyze
+projects for security problems. There were one or two reported problems that I
+might consider viable security issues, but the total so far from Anthropic is 30
+"security" bugs and 49 "ordinary" ones. (Full disclosure: I didn't read them
+all; I asked Claude to read them for me! So far I have agreed with its
+assessments.)</p>
 
 <p>Perhaps since it's a testing tool usually running in CI, coverage.py just
 doesn't lend itself to classic software vulnerabilities. But informally I'm
@@ -80,6 +81,7 @@ I personally stand.</p>
 
 <url id="philobug" href="https://chaos.social/@icing/117744105694793424" />
 <url id="tidelift" href="https://github.com/activerecord-hackery/ransack/issues/1816" />
+<url id="ossscan" href="https://red.anthropic.com/oss-scanner/" />
 
 </body>
 </entry>
