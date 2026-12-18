@@ -266,13 +266,6 @@ body {
         }
 
         .othermode-switch {
-            display: none;
-            @include lightmode {
-                display: inline;
-            }
-            @include darkmode {
-                display: inline;
-            }
             &:after {
                 content: "\00A0\00B7\0020";  // nbsp mid-dot space
             }
@@ -282,21 +275,14 @@ body {
                 cursor: pointer;
                 @include colors(--fg-color, --bg-color);
 
-                &.light {
-                    @include lightmode {
-                        display: none;
-                    }
-                    @include darkmode {
-                        display: inline;
+                @include lightmode {
+                    &:after {
+                        content: "Dark";
                     }
                 }
-
-                &.dark {
-                    @include lightmode {
-                        display: inline;
-                    }
-                    @include darkmode {
-                        display: none;
+                @include darkmode {
+                    &:after {
+                        content: "Light";
                     }
                 }
             }
