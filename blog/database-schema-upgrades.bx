@@ -4,7 +4,6 @@
 <title>Database schema upgrades</title>
 <category>db</category>
 <category>django</category>
-<via />
 <body>
 <p>One of the trickier aspects of building applications on relational databases is upgrading the database
 schema.  As features get added to the application, columns and tables get added to the database.

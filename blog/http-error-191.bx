@@ -3,7 +3,6 @@
 <entry when='20051006T155509'>
 <title>HTTP error 191</title>
 <category>debugging</category>
-<via />
 <body>
 <p>At work we had a thorny problem in our code: when trying to make an HTTP connection for a SOAP call,
 the connection would fail.  Reading the log files, it seemed to be a 191 error.  "That's odd, never heard

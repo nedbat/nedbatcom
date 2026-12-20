@@ -4,7 +4,6 @@
 <title>Printing Unicode from Python</title>
 <category>python</category>
 <category>charset</category>
-<via />
 <body>
 <p>So if I have Unicode strings in Python, and I print them,
 they get encoded using sys.getdefaultencoding(), and if that encoding

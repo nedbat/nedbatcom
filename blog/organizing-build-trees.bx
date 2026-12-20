@@ -3,7 +3,6 @@
 <entry when='20050831T072721'>
 <title>Organizing build trees</title>
 <category>development</category>
-<via />
 <body>
 <p>I've got a pet peeve about the way build trees are organized:  I like to segregate source files from
 build files.  For example, the ideal tree would have a src directory that had all the source, an obj directory

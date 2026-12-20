@@ -4,7 +4,6 @@
 <title>Destructors instead of catches</title>
 <category>cpp</category>
 <category>exceptions</category>
-<via />
 <body>
 <p>One of the most powerful features of C++ is that stack objects
 are guaranteed to be destroyed as functions are exited, regardless of why

@@ -3,7 +3,6 @@
 <entry when='20050429T140223'>
 <title>Protected members in sealed classes?</title>
 <category>csharp</category>
-<via />
 <body>
 <p>Here's the latest .NET head-scratcher: I wanted to put up an Open File dialog.
 Simple, use the <a href='http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpref/html/frlrfsystemwindowsformsopenfiledialogclasstopic.asp'>OpenFileDialog</a> class.
