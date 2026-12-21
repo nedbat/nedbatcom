@@ -98,6 +98,12 @@ MIDDLEWARE = (
     'django.middleware.cache.FetchFromCacheMiddleware',
 )
 
+# WhiteNoise guesses types from extensions, but these files have none.
+WHITENOISE_MIMETYPES = {
+    'atproto-did': 'text/plain',
+    'webfinger': 'application/jrd+json',
+}
+
 # Cache all pages for two minutes. This lets the timestamp on comment forms
 # still work, but will clip spikes if they ever come.
 CACHE_MIDDLEWARE_SECONDS = 120
